@@ -1,5 +1,12 @@
 # @fungi.computer/zookeeper
 
+## 0.0.92
+
+### Patch Changes
+
+- Updated dependencies
+  - @fungi.computer/shiitake@0.24.9
+
 ## 0.0.91
 
 ### Patch Changes
