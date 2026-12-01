@@ -1,5 +1,11 @@
 # @fungi.computer/zookeeper
 
+## 0.0.93
+
+### Patch Changes
+
+- @fungi.computer/shiitake@0.24.10
+
 ## 0.0.92
 
 ### Patch Changes
