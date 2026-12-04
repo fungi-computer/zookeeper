@@ -20,7 +20,7 @@
     "package/dist/testing.js",
     "package/package.json"
   ],
-  "localDependencies": ["../shiitake"],
+  "localDependencies": ["../session-wire", "../shiitake"],
   "runtimeFixture": "test/stranger/runtime.mjs",
   "typechecks": [
     {

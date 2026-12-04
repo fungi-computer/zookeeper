@@ -1,6 +1,5 @@
 import {
   defineExtension,
-  ExtensionId,
   type BorrowedCompactionViewV0,
   type CompactionHandoffErrorV0,
   type CompactionHandoffResultV0,
@@ -8,6 +7,7 @@ import {
   type ExtensionGrantV0,
   type RosteredExtensionV0,
 } from "@fungi.computer/shiitake/extensions";
+import { ExtensionId } from "@fungi.computer/session-wire/extension-contract";
 import * as Effect from "effect/Effect";
 
 import { prepareArchiveWrite } from "./archive-format.js";

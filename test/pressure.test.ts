@@ -1,4 +1,4 @@
-import { ShiitakeError } from "@fungi.computer/shiitake";
+import { ShiitakeError } from "@fungi.computer/session-wire";
 import { describe, expect, it } from "vitest";
 
 import {

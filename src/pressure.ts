@@ -1,7 +1,5 @@
-import {
-  ShiitakeError,
-  type StoragePressureCheck,
-} from "@fungi.computer/shiitake";
+import { ShiitakeError } from "@fungi.computer/session-wire";
+import { type StoragePressureCheck } from "@fungi.computer/shiitake";
 import * as Schema from "effect/Schema";
 
 /**
