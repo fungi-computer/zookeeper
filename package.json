@@ -1,6 +1,6 @@
 {
   "name": "@fungi.computer/zookeeper",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "description": "Durable Object store governor: the storage budget and pressure policy behind Shiitake's refusal door",
   "type": "module",
   "sideEffects": false,
@@ -28,10 +28,10 @@
     "smoke": "node test/stranger/runtime.mjs"
   },
   "dependencies": {
-    "@fungi.computer/shiitake": "0.25.15",
+    "@fungi.computer/shiitake": "0.25.16",
     "@noble/hashes": "2.4.0",
     "effect": "4.0.2",
-    "@fungi.computer/session-wire": "0.0.12"
+    "@fungi.computer/session-wire": "0.0.13"
   },
   "devDependencies": {
     "@types/node": "24.13.3",
