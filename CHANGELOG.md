@@ -1,5 +1,12 @@
 # @fungi.computer/zookeeper
 
+## 0.1.41
+
+### Patch Changes
+
+- @fungi.computer/session-wire@0.0.37
+  - @fungi.computer/shiitake@0.25.41
+
 ## 0.1.40
 
 ### Patch Changes
