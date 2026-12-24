@@ -1,5 +1,20 @@
 # @fungi.computer/zookeeper
 
+## 0.2.0
+
+### Minor Changes
+
+- Changes since 0.1.89:
+
+  - feat(zookeeper): warn us long before an agent store is full
+
+### Patch Changes
+
+- Updated dependencies
+- Updated dependencies
+  - @fungi.computer/session-wire@0.0.86
+  - @fungi.computer/shiitake@0.30.0
+
 ## 0.1.89
 
 ### Patch Changes

@@ -9,8 +9,12 @@ import * as Schema from "effect/Schema";
  * while usage hovers at the threshold. The gap is the room the work already
  * admitted keeps for finishing: its writes never pass through Shiitake's
  * refusal door.
+ *
+ * `warnAt` is early because celld copies a store in one step when it reopens
+ * its own local copy, and at 2 GB that has failed the first write after it.
  */
 const storagePressureThresholds = Object.freeze({
+  warnAt: 0.1,
   refuseAt: 0.8,
   readmitBelow: 0.75,
 });
@@ -38,7 +42,9 @@ export type StorageBudget = Readonly<{
 
 /**
  * A Durable Object's disk quota: 10 GB per object on Cloudflare Workers Paid.
- * Every Shiitake host measures against it, so the number has one owner.
+ * Every Shiitake host measures against it, so the number has one owner. celld
+ * sets no quota of its own; an 8 GB store, where the door closes, is the
+ * largest whose eviction, restore and writes were measured there (2026-12-24).
  */
 export const durableObjectStorageBudgetBytes = 10_000_000_000;
 
@@ -76,16 +82,25 @@ export function checkedBudgetBytes(budget: StorageBudget): number {
   return budgetBytes.success;
 }
 
+/** A store that has grown enough for its host's operators to look at it. */
+export type StorageWarning = Readonly<{
+  usedBytes: number;
+  budgetBytes: number;
+}>;
+
 /**
  * Open the storage-pressure check for Shiitake's `storagePressure` option.
  * It reports pressure at 80% of the budget and keeps reporting it until
- * usage falls below 75%.
+ * usage falls below 75%. `warn` is called once per open, by the first check
+ * that finds the store at 10%, long before anything is refused.
  */
 export function openStoragePressure(
   budget: StorageBudget,
+  warn?: (warning: StorageWarning) => void,
 ): StoragePressureCheck {
   const limit = checkedBudgetBytes(budget);
   let refusing = false;
+  let warned = false;
   return Object.freeze({
     underPressure: () => {
       const used = decodeUsedBytes(budget.usedBytes());
@@ -96,6 +111,10 @@ export function openStoragePressure(
           "Owner storage size is unavailable",
         );
       const fraction = used.success / limit;
+      if (!warned && fraction >= storagePressureThresholds.warnAt) {
+        warned = true;
+        warn?.({ usedBytes: used.success, budgetBytes: limit });
+      }
       refusing = refusing
         ? fraction >= storagePressureThresholds.readmitBelow
         : fraction >= storagePressureThresholds.refuseAt;

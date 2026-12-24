@@ -78,6 +78,10 @@ pressure at 80% of the budget and keeps reporting it until usage falls below
 75%, so admission does not flap at the threshold. Shiitake keeps the refusal
 door and the typed `storage_pressure` error; Zookeeper owns the numbers.
 
+Pass a second argument to hear about a growing store early:
+`openStoragePressure(budget, (warning) => …)` calls it once per open, the first
+time a check finds the store at 10% of the budget.
+
 An invalid budget throws a `contract`/`invalid` `ShiitakeError` when opened. An
 unreadable measurement throws a `store`/`unavailable` `ShiitakeError`, which
 refuses the new work.

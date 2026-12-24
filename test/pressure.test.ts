@@ -5,6 +5,7 @@ import {
   durableObjectStorageBudget,
   durableObjectStorageBudgetBytes,
   openStoragePressure,
+  type StorageWarning,
 } from "../src/index.js";
 
 describe("Zookeeper storage pressure", () => {
@@ -32,6 +33,22 @@ describe("Zookeeper storage pressure", () => {
         openStoragePressure({ usedBytes: () => 0, budgetBytes }),
       ).toThrow(expect.objectContaining({ cause: "invalid" }));
     }
+  });
+
+  it("warns once, long before it refuses", () => {
+    let used = 99;
+    const warnings: StorageWarning[] = [];
+    const pressure = openStoragePressure(
+      { usedBytes: () => used, budgetBytes: 1_000 },
+      (warning) => warnings.push(warning),
+    );
+    expect(pressure.underPressure()).toBe(false);
+    expect(warnings).toEqual([]);
+    used = 100;
+    expect(pressure.underPressure()).toBe(false);
+    used = 900;
+    expect(pressure.underPressure()).toBe(true);
+    expect(warnings).toEqual([{ usedBytes: 100, budgetBytes: 1_000 }]);
   });
 
   it("fails closed with a typed store error when the measurement is unreadable", () => {
